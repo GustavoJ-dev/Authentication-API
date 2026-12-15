@@ -1,0 +1,93 @@
+services:
+  mysql-auth:
+    image: ${MYSQL_IMAGE:-mysql:8.4.13}
+    container_name: mysql_auth
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_AUTH_ROOT_PASSWORD:?Defina MYSQL_AUTH_ROOT_PASSWORD no .env}
+      MYSQL_DATABASE: auth_db
+      MYSQL_USER: auth_user
+      MYSQL_PASSWORD: ${MYSQL_AUTH_PASSWORD:?Defina MYSQL_AUTH_PASSWORD no .env}
+    ports:
+      - "${MYSQL_AUTH_PORT:-3307}:3306"
+    volumes:
+      - mysql_auth_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  redis:
+    image: ${REDIS_IMAGE:-redis:8}
+    container_name: auth-redis
+    restart: unless-stopped
+    command: ["sh", "-c", "redis-server --requirepass \"$$REDIS_PASSWORD\""]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Defina REDIS_PASSWORD no .env}
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD}\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gustavodevdck/auth-service:local
+    container_name: auth-service
+    restart: unless-stopped
+    ports:
+      - "${AUTH_SERVICE_PORT:-8081}:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+
+      AUTH_DB_URL: jdbc:mysql://mysql-auth:3306/auth_db
+      AUTH_DB_USERNAME: auth_user
+      AUTH_DB_PASSWORD: ${MYSQL_AUTH_PASSWORD}
+
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+
+      INITIAL_ADMIN_NAME: ${INITIAL_ADMIN_NAME:?Defina INITIAL_ADMIN_NAME no .env}
+      INITIAL_ADMIN_EMAIL: ${INITIAL_ADMIN_EMAIL:?Defina INITIAL_ADMIN_EMAIL no .env}
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:?Defina INITIAL_ADMIN_PASSWORD no .env}
+
+      JWT_PRIVATE_KEY_PATH: /run/keys/private.pem
+      JWT_PUBLIC_KEY_PATH: /run/keys/public.pem
+
+      SERVICE_CLIENT_ID: ${SERVICE_CLIENT_ID:?Defina SERVICE_CLIENT_ID no .env}
+      SERVICE_CLIENT_SECRET: ${SERVICE_CLIENT_SECRET:?Defina SERVICE_CLIENT_SECRET no .env}
+
+    volumes:
+      - type: bind
+        source: ${JWT_PRIVATE_KEY_PATH:?Defina JWT_PRIVATE_KEY_PATH no .env}
+        target: /run/keys/private.pem
+        read_only: true
+
+      - type: bind
+        source: ${JWT_PUBLIC_KEY_PATH:?Defina JWT_PUBLIC_KEY_PATH no .env}
+        target: /run/keys/public.pem
+        read_only: true
+
+    depends_on:
+      mysql-auth:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+networks:
+  default:
+    name: auth
+
+volumes:
+  mysql_auth_data:
+  redis_data:
