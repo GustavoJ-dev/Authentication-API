@@ -1,0 +1,62 @@
+spring:
+  application:
+    name: auth-service
+
+  profiles:
+    default: prod
+
+  output:
+    ansi:
+      enabled: ALWAYS
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+
+  flyway:
+    enabled: true
+
+initial-admin:
+  name: ${INITIAL_ADMIN_NAME}
+  email: ${INITIAL_ADMIN_EMAIL}
+  password: ${INITIAL_ADMIN_PASSWORD}
+
+app:
+  jwt:
+    issuer: auth
+    expiration: 900
+    private-key: ${JWT_PRIVATE_KEY_PATH}
+    public-key: ${JWT_PUBLIC_KEY_PATH}
+  refresh-token:
+    expiration: 43200
+  security:
+    service-client-id: ${SERVICE_CLIENT_ID}
+    service-client-secret: ${SERVICE_CLIENT_SECRET}
+
+server:
+  port: 8081
+
+logging:
+  level:
+    root: INFO
+    com.gestaoescalas.auth: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
