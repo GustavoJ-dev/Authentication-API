@@ -1,5 +1,21 @@
 # Auth Service
 
+<div align="left">
+
+![Java](https://img.shields.io/badge/Java-25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.1.2-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-Build-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.4-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-8-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+
+![Spring Security](https://img.shields.io/badge/Spring_Security-Security-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-Authentication-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI%2FCD-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+
+</div>
+
 API REST responsável pela autenticação e pelo gerenciamento de usuários da plataforma ShiftFlow.
 
 Desenvolvida com Java e Spring Boot, a API centraliza o cadastro de colaboradores, a autenticação de usuários, o controle de acesso baseado em papéis (ADMIN e EMPLOYEE) e o gerenciamento de tokens JWT. Também disponibiliza mecanismos de autenticação e consulta interna para integração com os demais serviços da plataforma.
@@ -9,15 +25,6 @@ Desenvolvida com Java e Spring Boot, a API centraliza o cadastro de colaboradore
 A aplicação utiliza arquitetura em camadas, organizando as responsabilidades entre controllers, services, repositories, entidades e componentes de segurança.
 
 A infraestrutura utiliza MySQL para persistência dos dados e Redis para armazenamento e gerenciamento de Refresh Tokens.
-
-```mermaid
-flowchart TD
-    A["Clientes e serviços da plataforma"] --> B["Auth Service - Spring Boot"]
-    B --> C["Spring Security / JWT"]
-    B --> D["Camada de serviços"]
-    D --> E[("MySQL - auth_db")]
-    D --> F[("Redis")]
-```
 
 ## Funcionalidades
 
