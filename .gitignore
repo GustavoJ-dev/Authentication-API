@@ -45,4 +45,9 @@ out/
 # Environment variables and secrets
 .env
 .env.*
+.k8s.env
 !.env.example
+!.k8s.env.example
+
+# Secrets
+secrets/
