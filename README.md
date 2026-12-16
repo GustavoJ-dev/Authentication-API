@@ -16,7 +16,7 @@
 
 </div>
 
-API REST responsável pela autenticação e pelo gerenciamento de usuários da plataforma ShiftFlow.
+API REST responsável pela autenticação e pelo gerenciamento de usuários.
 
 Desenvolvida com Java e Spring Boot, a API centraliza o cadastro de colaboradores, a autenticação de usuários, o controle de acesso baseado em papéis (ADMIN e EMPLOYEE) e o gerenciamento de tokens JWT. Também disponibiliza mecanismos de autenticação e consulta interna para integração com os demais serviços da plataforma.
 
