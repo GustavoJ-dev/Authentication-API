@@ -1,10 +1,12 @@
 package com.gestaoescalas.auth.security;
 
+import com.gestaoescalas.auth.config.TestContainersConfiguration;
 import com.gestaoescalas.auth.service.EmployeeService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -30,6 +32,7 @@ import java.util.Base64;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Import(TestContainersConfiguration.class)
 @SpringBootTest
 @AutoConfigureMockMvc
 @Testcontainers
