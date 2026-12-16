@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: auth-config
+  namespace: auth
+data:
+  SPRING_PROFILES_ACTIVE: "prod"
+
+  AUTH_DB_URL: "jdbc:mysql://mysql-auth:3306/auth_db"
+  AUTH_DB_USERNAME: "auth_user"
+
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+
+  JWT_PRIVATE_KEY_PATH: "/run/keys/private.pem"
+  JWT_PUBLIC_KEY_PATH: "/run/keys/public.pem"
