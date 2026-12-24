@@ -706,6 +706,6 @@ Os arquivos `.env.example` e `.k8s.env.example` contêm somente modelos de confi
 
 ---
 
-Desenvolvido por **Gustavo Jesus**
+Confira mais projetos:
 
 [GitHub](https://github.com/GustavoJ-dev) · [Portfolio](https://gustavoj.pages.dev/)
